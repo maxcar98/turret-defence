@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Turret Defence</title>
+<meta name="claude:search" content="A tower defence game: build and level up turrets on the grass beside a winding road to stop waves of enemies, bosses and flyers. Dark side panels with a turret shop, upgrades, spells and a damage meter around a hand-drawn grass and dirt map. Plays with a mouse on a computer or by touch on a phone.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-title" content="Turrets">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="meter">
+    <div class="mhead"><b>Damage meter</b><span><button id="meterReset" title="Reset totals">Reset</button><button id="meterHide" title="Hide">&times;</button></span></div>
+    <div class="msub">By turret type</div><div id="mtypes"></div>
+    <div class="msub">Top turrets <small>(click to select)</small></div><div id="mturrets"></div>
+    <div class="mnote">Counts only damage that actually removes hp (no overkill). DPS is a rolling ~6 second average, Peak is the best DPS that turret has reached. DPS/1k gold compares turret types by how much they do for what you spent.</div>
+  </aside>
+  <div id="mapWrap">
+    <canvas id="c"></canvas>
+    <button id="meterShow" title="Show damage meter">&#x1F4CA;</button>
+    <div id="menu" class="overlay"><h2>Paused</h2>
+      <button id="resumeBtn">Resume (Esc)</button><button id="menuFs">Toggle fullscreen (F11)</button><button id="restartBtn">New game</button></div>
+    <div id="over" class="overlay"><h2 id="overText"></h2><button id="againBtn">Play again</button></div>
+  </div>
+  <canvas id="strip"></canvas>
+  <aside id="panel">
+    <div class="stats">
+      <div><span>Lives</span><b id="lives"></b></div>
+      <div><span>Gold</span><b id="gold" class="gold"></b></div>
+      <div class="small"><span>Interest next round</span><b id="interest" class="gold"></b></div>
+    </div>
+    <div id="grid"></div>
+    <div id="spells" class="empty" title="Spells you have unlocked. Unlock one from a turret's panel."></div>
+    <div id="prog"><div id="progfill"></div><span id="progtxt"></span></div>
+    <div id="info"></div>
+    <div class="levelbox"><span>Round</span><b id="round"></b><span>Alive</span><b id="alive"></b></div>
+    <button id="nextwave">NEXT WAVE &#9654; (Space)</button>
+    <div class="row2">
+      <button data-speed="1">1x</button><button data-speed="2">2x</button><button data-speed="4">4x</button>
+    </div>
+    <div class="row2 volrow"><button id="muteBtn" title="Mute everything">&#x1F50A;</button><input type="range" id="vol" min="0" max="100" step="1" title="Master volume"></div>
+    <div class="row2 volrow"><button id="musicBtn" title="Music on/off">&#x1F3B5;</button><input type="range" id="musicVol" min="0" max="100" step="1" title="Music volume"></div>
+    <div class="row2"><button id="stunBtn">Stun</button><button id="menuBtn">Menu (Esc)</button><button id="fsBtn" title="Fullscreen">&#x26F6; (F11)</button></div>
+  </aside>
+</div>
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
